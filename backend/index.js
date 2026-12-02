@@ -225,11 +225,15 @@ app.get('/api/concepts/:slug', generateLimiter, async (req, res) => {
   }
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Backend server running on http://127.0.0.1:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(`Backend server running on http://127.0.0.1:${PORT}`);
+  });
 
-// Force event loop to stay alive just in case Node exits prematurely
-setInterval(() => {
-  console.log('Keep-alive ping');
-}, 10000);
+  // Force event loop to stay alive just in case Node exits prematurely
+  setInterval(() => {
+    console.log('Keep-alive ping');
+  }, 10000);
+}
+
+module.exports = app;
