@@ -1,0 +1,11 @@
+require('dotenv').config({ override: true });
+const { GoogleGenAI } = require('@google/genai');
+
+async function run() {
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const models = await ai.models.list();
+  for await (const model of models) {
+    console.log(model.name);
+  }
+}
+run().catch(console.error);
